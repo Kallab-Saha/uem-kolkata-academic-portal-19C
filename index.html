@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVERSITY OF ENGINEERING & MANAGEMENT, KOLKATA - Academic Portal</title>
+  <!-- Tailwind utilities used by the original interface -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <!-- Load the data layer first, then the application logic. defer preserves this order. -->
+  <script src="./js/backend.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-[#111111]">
+
+  <!-- Status Notification Container -->
+  <div id="toast-container" class="fixed bottom-3 right-3 z-50 flex flex-col gap-1.5 max-w-sm"></div>
+
+  <!-- Top Official University Header -->
+  <header class="bg-white border-b-2 border-[#003366]">
+    <div class="max-w-7xl mx-auto px-3 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-3 text-center md:text-left">
+        <!-- Typographic University Crest Box -->
+        <div class="w-12 h-12 border-2 border-[#003366] bg-[#f4f6f8] flex flex-col items-center justify-center shrink-0">
+          <span class="text-[11px] font-bold tracking-wider text-[#003366]">UEMK</span>
+          <span class="text-[9px] text-[#444444] border-t border-[#b8c4d0] w-full text-center mt-0.5 pt-0.5">ESTD 2014</span>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-[#003366] uppercase tracking-tight">
+            UNIVERSITY OF ENGINEERING &amp; MANAGEMENT, KOLKATA
+          </h1>
+          <p class="text-[12px] text-[#333333]">
+            University Area, Plot No. III-B/5, New Town, Action Area - III, Kolkata - 700160
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-[12px]">
+        <div class="bg-[#f4f6f8] border border-[#b8c4d0] px-2.5 py-1 text-[#222222] font-mono">
+          <span id="live-clock">Current Date &amp; Time</span>
+        </div>
+        <button onclick="resetDemoData()" title="Reset all accounts, marks, attendance, and calendar to initial default state"
+          class="uni-btn-secondary px-2.5 py-1 text-[12px]">
+          Reset Default Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: PUBLIC LOGIN PORTAL & APPLICATION / ADMIN GENERATOR           -->
+  <!-- ===================================================================== -->
+  <div id="public-portal-view" class="flex-1 flex flex-col bg-white max-w-4xl w-full mx-auto px-3 py-4 gap-4">
+    <!-- Vertical Stacked Login Box -->
+    <div class="border border-[#b8c4d0] bg-[#f4f6f8]">
+      <div class="bg-[#003366] text-white px-3.5 py-2 text-[13px] font-bold">
+        Academic Portal Login
+      </div>
+      <form id="login-form" autocomplete="off" onsubmit="handleLogin(event)" class="p-4 flex flex-col gap-3 text-[12px]">
+        <div class="flex flex-col gap-1">
+          <label for="login-id" class="font-bold text-[#003366]">User Name / ID:</label>
+          <input id="login-id" type="text" required autocomplete="off"
+            class="px-2.5 py-1.5 w-full bg-white border border-[#99a7b5]" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="login-pass" class="font-bold text-[#003366]">Password:</label>
+          <input id="login-pass" type="password" required autocomplete="new-password"
+            class="px-2.5 py-1.5 w-full bg-white border border-[#99a7b5]" />
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="captcha-input" class="font-bold text-[#003366]">Verification Code:</label>
+          <div class="flex items-center gap-2">
+            <div id="captcha-display" onclick="generateCaptcha()" title="Click to refresh captcha"
+              class="captcha-box px-3 py-1 text-[#003366] font-bold text-[13px] cursor-pointer shrink-0">
+              G43L
+            </div>
+            <input id="captcha-input" type="text" required autocomplete="off"
+              class="px-2.5 py-1.5 font-mono font-bold uppercase w-full bg-white border border-[#99a7b5]" />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="login-role" class="font-bold text-[#003366]">Login As:</label>
+          <select id="login-role" class="px-2.5 py-1.5 w-full font-semibold bg-white border border-[#99a7b5]">
+            <option value="Student">Student</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-1">
+          <button type="submit" class="uni-btn font-bold px-4 py-2 w-full">
+            Go / Login
+          </button>
+          <div>
+            <button type="button" onclick="openForgotModal()" class="text-[#003366] underline hover:text-[#001a33] cursor-pointer">
+              Forgot Password?
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Vertical Public Navigation Menu -->
+    <div class="border border-[#b8c4d0] bg-white flex flex-col">
+      <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2 text-[12px] font-bold text-[#003366] uppercase">
+        Portal Navigation
+      </div>
+      <div class="flex flex-col divide-y divide-[#c5cfd9]">
+        <button id="tab-btn-overview" onclick="switchPublicTab('overview')"
+          class="w-full text-left px-3.5 py-2.5 text-[12px] font-bold bg-[#003366] text-white cursor-pointer">
+          1. University Overview &amp; Academic Rules
+        </button>
+        <button id="tab-btn-apply" onclick="switchPublicTab('apply')"
+          class="w-full text-left px-3.5 py-2.5 text-[12px] font-bold bg-[#f4f6f8] text-[#003366] hover:bg-[#e6ebf0] cursor-pointer">
+          2. New Student ID Application
+        </button>
+        <button id="tab-btn-admin-gen" onclick="openAdminGateModal()"
+          class="w-full text-left px-3.5 py-2.5 text-[12px] font-bold bg-[#f4f6f8] text-[#003366] hover:bg-[#e6ebf0] cursor-pointer">
+          3. Admin ID &amp; Password Generator (Admin Only)
+        </button>
+      </div>
+    </div>
+
+    <!-- PUBLIC SUB-VIEW A: VERTICALLY STACKED OVERVIEW, ADMIN INFO & ACADEMIC RULES -->
+    <main id="public-tab-overview" class="w-full flex flex-col gap-4">
+      <!-- Section A: About UEM Kolkata -->
+      <div class="border border-[#b8c4d0] bg-white">
+        <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2 flex items-center justify-between">
+          <h2 class="text-[13px] font-bold text-[#003366]">About University of Engineering &amp; Management, Kolkata</h2>
+          <span class="text-[11px] font-semibold text-[#333333] bg-white border border-[#b8c4d0] px-2 py-0.5">Session: 2026–2027</span>
+        </div>
+        <div class="p-3.5 text-[12px] text-[#222222] space-y-2">
+          <p>
+            <strong>University of Engineering &amp; Management (UEM), Kolkata</strong> is dedicated to excellence in technical education, research, and holistic student development. Our academic framework empowers learners with strong engineering fundamentals, ethical values, and industry readiness.
+          </p>
+          <p class="italic text-[#003366]">
+            "Discipline, dedication, and continuous learning form the foundation of every successful engineer and leader."
+          </p>
+        </div>
+      </div>
+
+      <!-- Section B: Portal Administration -->
+      <div class="border border-[#b8c4d0] bg-white">
+        <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2">
+          <h2 class="text-[13px] font-bold text-[#003366]">Portal Administration</h2>
+        </div>
+        <div class="p-3.5 text-[12px] text-[#222222]">
+          <table class="erp-grid w-full text-left border-collapse text-[12px]">
+            <tbody>
+              <tr>
+                <th class="p-2 w-48">Chief Administrator</th>
+                <td class="p-2 font-bold text-[#003366]">KALLAB SAHA</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section C: Attendance Criteria -->
+      <div class="border border-[#b8c4d0] bg-white">
+        <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2">
+          <h3 class="text-[13px] font-bold text-[#003366]">1. Attendance Criteria &amp; Policy</h3>
+        </div>
+        <div class="p-3.5 text-[12px] text-[#222222] space-y-2">
+          <p><strong>Calculation Formula:</strong> <code>Attendance % = (Classes Attended &divide; Total Classes Held) &times; 100</code>.</p>
+          <p><strong>Minimum Eligibility Requirement:</strong> Every student must maintain at least <strong>75%</strong> attendance in each subject to be eligible for semester examinations. Students falling below <strong>75%</strong> are automatically flagged in the low-attendance defaulter list.</p>
+        </div>
+      </div>
+
+      <!-- Section D: Marks Criteria -->
+      <div class="border border-[#b8c4d0] bg-white">
+        <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2">
+          <h3 class="text-[13px] font-bold text-[#003366]">2. Semester Marks &amp; Examination Criteria</h3>
+        </div>
+        <div class="p-3.5 text-[12px] text-[#222222] space-y-2">
+          <p><strong>Subject Passing Standard:</strong> Each theory subject is evaluated out of <strong>100 marks</strong> with a minimum passing requirement of <strong>40 marks</strong>. Any score below 40 is recorded as a <strong>BACKLOG</strong>.</p>
+          <p><strong>Semester Promotion Rule:</strong> If the total number of backlogs in a semester is <strong>&ge; 50%</strong> of the total subjects, the overall Semester Result is declared <strong>FAIL</strong>; otherwise, the Semester Result is declared <strong>PASS</strong>.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- PUBLIC SUB-VIEW B: VERTICALLY STACKED NEW STUDENT ID & PASSWORD APPLICATION FORM -->
+    <section id="public-tab-apply" class="hidden w-full">
+      <div class="border border-[#b8c4d0] bg-white">
+        <div class="bg-[#003366] text-white px-4 py-2.5">
+          <h2 class="text-[14px] font-bold">New Student ID &amp; Password Application Form</h2>
+          <p class="text-[11px] text-[#dce6f2]">Submitted requests are sent directly to the University Administrator for verification and ID generation.</p>
+        </div>
+
+        <form id="student-application-form" autocomplete="off" onsubmit="submitStudentApplication(event)" class="p-4 flex flex-col gap-3 text-[12px]">
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Full Name (as per Admission Record) *</label>
+            <input id="app-name" type="text" required autocomplete="off" class="w-full px-2.5 py-1.5" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Course / Stream *</label>
+            <select id="app-course" required class="w-full px-2.5 py-1.5">
+              <option value="B.Tech, C.S.E(I.O.T.)">B.Tech, C.S.E(I.O.T.)</option>
+              <option value="B.Tech, C.S.E">B.Tech, C.S.E</option>
+              <option value="B.Tech, E.C.E">B.Tech, E.C.E</option>
+              <option value="B.C.A">B.C.A</option>
+              <option value="M.C.A">M.C.A</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Semester *</label>
+            <select id="app-sem" required class="w-full px-2.5 py-1.5">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5" selected>Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Section *</label>
+            <input id="app-sec" type="text" required value="C" maxlength="2" autocomplete="off" class="w-full px-2.5 py-1.5 uppercase" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Class Roll No. *</label>
+            <input id="app-roll" type="number" required autocomplete="off" class="w-full px-2.5 py-1.5" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Email Address *</label>
+            <input id="app-email" type="email" required autocomplete="off" class="w-full px-2.5 py-1.5" />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#222222]">Mobile Number *</label>
+            <input id="app-phone" type="tel" required autocomplete="off" class="w-full px-2.5 py-1.5" />
+          </div>
+
+          <div class="bg-[#f4f6f8] border border-[#c5cfd9] p-2.5 text-[11px] text-[#333333]">
+            <strong>Note:</strong> Your application is queued exclusively for the Administrator. Once approved, you can log in from the home screen using your generated Student ID and Password.
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="switchPublicTab('overview')" class="uni-btn-secondary px-4 py-1.5 font-bold w-full sm:w-auto">
+              Cancel
+            </button>
+            <button type="submit" class="uni-btn px-4 py-1.5 font-bold w-full sm:w-auto">
+              Submit Application
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: AUTHENTICATED PORTAL SHELL (VERTICALLY SEPARATED LAYOUT)      -->
+  <!-- ===================================================================== -->
+  <div id="portal-shell-view" class="hidden flex-1 flex flex-col bg-white">
+    <!-- Top User Status Strip (Vertically Stacked) -->
+    <div class="bg-[#f4f6f8] border-b border-[#b8c4d0] px-3 py-2.5">
+      <div class="max-w-5xl mx-auto flex flex-col gap-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[12px] font-bold text-[#003366]" id="welcome-banner-text">
+            Welcome USER &mdash; University Academic Portal
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="role-badge" class="text-[11px] font-bold uppercase px-2.5 py-0.5 bg-[#003366] text-white">
+              ROLE
+            </span>
+            <button onclick="logoutUser()" class="uni-btn-danger text-[11px] font-bold px-3 py-0.5">
+              Logout
+            </button>
+          </div>
+        </div>
+        <p id="security-notice-line" class="text-[11px] text-[#555555]">
+          Please safeguard your official portal credentials. Do not share your User ID or Password.
+        </p>
+      </div>
+    </div>
+
+    <!-- Vertically Separated Single-Column Workspace: Module Listing on Top, Active Content Below -->
+    <div class="max-w-5xl w-full mx-auto px-3 py-4 flex-1 flex flex-col gap-5">
+      <!-- Top Panel: Full-Width Expandable Module Listing -->
+      <aside class="w-full border border-[#b8c4d0] bg-white">
+        <div class="bg-[#eef2f6] border-b border-[#b8c4d0] px-3.5 py-2 flex items-center justify-between">
+          <h2 class="text-[12px] font-bold text-[#003366] uppercase">Module Listing</h2>
+          <span class="text-[11px] text-[#555555]">Select Module &amp; Sub-Item</span>
+        </div>
+        <div id="module-sidebar-list" class="flex flex-col">
+          <!-- Dynamically rendered modules & sub-parts -->
+        </div>
+      </aside>
+
+      <!-- Bottom Panel: Active Workspace Content Below Module Listing -->
+      <main id="portal-main-workspace" class="w-full border border-[#b8c4d0] bg-white p-4 min-h-[420px]">
+        <!-- Dynamically rendered content -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: ADMIN VERIFICATION GATE FOR ID & PASSWORD GENERATOR            -->
+  <!-- ===================================================================== -->
+  <div id="admin-gate-modal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-3">
+    <div class="bg-white border-2 border-[#003366] max-w-md w-full">
+      <div class="bg-[#003366] text-white px-4 py-2 flex items-center justify-between">
+        <h3 class="font-bold text-[13px]">Admin ID Generator - Verification Required</h3>
+        <button onclick="closeAdminGateModal()" class="text-white font-bold text-base cursor-pointer">&times;</button>
+      </div>
+      <form autocomplete="off" onsubmit="verifyAdminModalLogin(event)" class="p-4 flex flex-col gap-3 text-[12px]">
+        <p class="text-[#222222] bg-[#f4f6f8] border border-[#c5cfd9] p-2.5">
+          Restricted to the <strong>University Administrator</strong>. Enter your Admin User ID and Password to open the Admin ID Generator.
+        </p>
+        <div>
+          <label class="block font-bold text-[#222222] mb-1">Admin User ID</label>
+          <input id="gate-admin-id" type="text" required autocomplete="off" class="w-full px-2.5 py-1.5 bg-white border border-[#99a7b5]" />
+        </div>
+        <div>
+          <label class="block font-bold text-[#222222] mb-1">Admin Password</label>
+          <input id="gate-admin-pass" type="password" required autocomplete="new-password" class="w-full px-2.5 py-1.5 bg-white border border-[#99a7b5]" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAdminGateModal()" class="uni-btn-secondary px-3 py-1 font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="uni-btn px-4 py-1 font-bold">
+            Verify &amp; Open
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FORGET PASSWORD / CREDENTIAL HELP                              -->
+  <!-- ===================================================================== -->
+  <div id="forgot-modal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-3">
+    <div class="bg-white border-2 border-[#003366] max-w-md w-full">
+      <div class="bg-[#003366] text-white px-4 py-2 flex items-center justify-between">
+        <h3 class="font-bold text-[13px]">Password Recovery Information</h3>
+        <button onclick="closeForgotModal()" class="text-white font-bold text-base cursor-pointer">&times;</button>
+      </div>
+      <div class="p-4 text-[12px] text-[#222222] flex flex-col gap-2.5">
+        <p>For account security at <strong>University of Engineering &amp; Management, Kolkata</strong>:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Students:</strong> Contact the University Administrator (Kallab) to retrieve or reset your Student ID and Password, or change it inside your portal after logging in.</li>
+          <li><strong>Teachers:</strong> Only the Administrator can reset or modify Faculty login IDs and passwords.</li>
+        </ul>
+        <div class="flex justify-end pt-1">
+          <button onclick="closeForgotModal()" class="uni-btn px-4 py-1 font-bold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

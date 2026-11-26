@@ -1,0 +1,108 @@
+* {
+      box-sizing: border-box;
+    }
+    body {
+      background-color: #ffffff;
+      color: #111111;
+      font-family: Arial, Helvetica, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0;
+    }
+    input, select, textarea, button {
+      font-family: inherit;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="url"],
+    select,
+    textarea {
+      border: 1px solid #99a7b5;
+      border-radius: 2px;
+      background-color: #ffffff;
+      color: #111111;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #003366;
+      background-color: #fafcff;
+    }
+    .uni-btn {
+      background-color: #003366;
+      color: #ffffff;
+      border: 1px solid #002244;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .uni-btn:hover {
+      background-color: #004488;
+    }
+    .uni-btn-secondary {
+      background-color: #f4f6f8;
+      color: #111111;
+      border: 1px solid #b8c4d0;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .uni-btn-secondary:hover {
+      background-color: #e6ebf0;
+    }
+    .uni-btn-danger {
+      background-color: #fff5f5;
+      color: #990000;
+      border: 1px solid #d49a9a;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .uni-btn-danger:hover {
+      background-color: #ffe6e6;
+    }
+    .erp-module-btn {
+      background-color: #eef2f6;
+      border-bottom: 1px solid #c5cfd9;
+      color: #003366;
+      cursor: pointer;
+    }
+    .erp-module-btn:hover {
+      background-color: #e2e8f0;
+    }
+    .erp-module-btn.active {
+      background-color: #003366;
+      color: #ffffff;
+      border-bottom-color: #002244;
+    }
+    .erp-sub-btn {
+      background-color: #ffffff;
+      border-bottom: 1px solid #eef2f6;
+      color: #222222;
+      cursor: pointer;
+    }
+    .erp-sub-btn:hover {
+      background-color: #f7f9fb;
+      text-decoration: underline;
+    }
+    .erp-sub-btn.active {
+      background-color: #e8eff7;
+      font-weight: bold;
+      color: #003366;
+    }
+    .captcha-box {
+      background-color: #eef2f6;
+      border: 1px solid #8a99a8;
+      font-family: "Courier New", Courier, monospace;
+      letter-spacing: 4px;
+      user-select: none;
+    }
+    table.erp-grid th,
+    table.erp-grid td {
+      border: 1px solid #c5cfd9;
+    }
+    table.erp-grid th {
+      background-color: #eef2f6;
+      color: #003366;
+      font-weight: bold;
+    }
